@@ -1,0 +1,13 @@
+56697417407381e3df7f7327fbd64453eb066f0f8c8c52c34b09c54f20c75c05  /system/etc/AlgSwift/s1/f/model/0728_FootFC_AddToe_100C_int8.dlc.cpt
+25760774fc11cc8322ce99a9612db6c27c645b87c49f76f6f4ba8bf61ed060bf  /system/etc/AlgSwift/s1/f/model/snpe_inferencer.json.cpt
+caf957d6f87ffe6205cd2065525f59dd8714ad4fa3c8927929497b2a2f01a39e  /system/etc/AlgSwift/s1/s/model/0215_best_int8.dlc.cpt
+a163aa7251bf85d4e2f742204d5ac070b90be230c58c2abe57ec0599a5db0355  /system/etc/AlgSwift/s1/s/model/snpe_inferencer.json.cpt
+c57572790443aa1d0874a5917dd41868ba4ccc6895fae9d72b6164090f5b1644  /system/etc/AlgSwift/s1/w/model/0720_Universe_Full_5IMU_fp32.dlc.cpt
+6e90f0bfb5253343bea1c2146ac394798b5c50f8f382bdf6f9d8cb7c0a56758c  /system/etc/AlgSwift/s1/w/model/snpe_inferencer.json.cpt
+1656b7244155cc2f7a7cb2e1f074941a7a1d73d546fd635ab95c27d8363bc8d1  /system/etc/AlgSwift/s1/w_p/model/0727_Universe_Full_2P_fp32.dlc.cpt
+521da450cf8dd53bae0a48bdfea70876cbb341fcbbf882aa5af7785988a1d31c  /system/etc/AlgSwift/s1/w_p/model/snpe_inferencer.json.cpt
+d10ca95fb1d9ec446f2f21f56420a98c26e452181ebf77f42f3cb69125ea7867  /system/lib64/libAlgSwiftBodyPose1.0.so
+ef1f388080f8f56557b8b6ac57cf1f13d7b50a45d41a151efd04d6249165531b  /system/lib64/libAlgSwiftTracking.so
+86b2db53774c6f61d83e1c66f2a7a8b1e5a24a7e8107694d97016f568862f1d0  /system/lib64/libSNPE.so
+e89c6c99b2b7e9b3f9f112f0d2fa4d5a611c275a8fa5000802b2721fbb597c85  /system/lib64/libgflags.so
+9e7be0b8f0ff3c2118850bac4c73ad421e36f40a212116a06abce87f439addfd  /system/lib64/libpvrtrackingservice.so

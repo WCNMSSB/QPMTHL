@@ -1,0 +1,13 @@
+QPMTHL Quest 3 port
+Copyright (C) 2026 周-zhou
+
+This project's original source code and documentation are licensed under
+GNU General Public License v3.0 only (GPL-3.0-only). See LICENSE.
+
+PICO original applications, firmware, fonts, models, and APKs built from
+them are NOT included in this source release and are not licensed under
+the GPL. Obtain them legally if you need to build or test the module.
+Third-party components keep their own licenses; for example the OpenXR
+loader license is in native/openxr/LICENSE.txt.
+
+This project is not affiliated with PICO, ByteDance, or Meta.

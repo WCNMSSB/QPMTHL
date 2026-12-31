@@ -1,0 +1,6 @@
+# local build inputs and outputs (never commit)
+inputs/
+dist/
+*.p12
+password
+__pycache__/

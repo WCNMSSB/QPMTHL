@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding='utf-8'?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionCode="200005063" android:versionName="2.0.5" android:compileSdkVersion="33" android:compileSdkVersionCodename="13" package="com.pvr.swift" platformBuildVersionCode="33" platformBuildVersionName="13">
+  <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="29" />
+  <uses-permission android:name="android.permission.BLUETOOTH" />
+  <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+  <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+  <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+  <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+  <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="com.picovr.permission.SWIFT_ACCESS" />
+  <uses-permission android:name="android.permission.WAKE_LOCK" />
+  <uses-permission android:name="com.picovr.globalui.permission.GLOBAL_UI" />
+  <uses-permission android:name="com.picoxr.xrshell.permission" />
+  <uses-permission android:name="com.bytedance.pico.matrix.account.provide.read" />
+  <permission android:name="com.pvr.swift.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature" />
+  <permission android:name="com.pvr.swift.permission.DK_STREAM" android:protectionLevel="signature" />
+  <uses-permission android:name="com.pvr.swift.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+  <uses-permission android:name="os.permission.BIND_TEA_TRACKER_SERVICE" />
+  <uses-feature android:glEsVersion="0x00030000" />
+  <uses-feature android:name="android.hardware.vr.headtracking" android:required="true" android:version="1" />
+  <uses-feature android:name="oculus.software.vr.app.hybrid" android:required="true" android:version="2" />
+  <uses-feature android:name="com.oculus.feature.PASSTHROUGH" android:required="true" />
+  <uses-permission android:name="org.khronos.openxr.permission.OPENXR_SYSTEM" />
+  <uses-permission android:name="org.khronos.openxr.permission.OPENXR" />
+  <queries>
+    <package android:name="com.picovr.picostreamassistant" />
+    <provider android:authorities="org.khronos.openxr.runtime_broker;org.khronos.openxr.system_runtime_broker" />
+    <intent><action android:name="org.khronos.openxr.OpenXRRuntimeService" /></intent>
+    <intent><action android:name="org.khronos.openxr.OpenXRApiLayerService" /></intent>
+  </queries>
+  <uses-feature android:name="android.hardware.type.pc" android:required="false" />
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+  <uses-feature android:name="android.hardware.touchscreen.multitouch" android:required="false" />
+  <uses-feature android:name="android.hardware.touchscreen.multitouch.distinct" android:required="false" />
+  <uses-permission android:name="com.asus.msa.SupplementaryDID.ACCESS" />
+  <application android:theme="@com.pvr.swift:style/Theme.Swift" android:label="PICO 体感追踪器 · Q3" android:icon="@com.pvr.swift:mipmap/ic_swift_launcher" android:name="com.pvr.swift.SwiftApplication" android:allowBackup="false" android:supportsRtl="true" android:extractNativeLibs="false" android:requestLegacyExternalStorage="true" android:roundIcon="@com.pvr.swift:mipmap/ic_swift_launcher" android:appComponentFactory="androidx.core.app.CoreComponentFactory">
+    <activity android:name="com.pvr.swift.MainActivity" android:enabled="true" android:exported="true" android:launchMode="singleTask">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+      <meta-data android:name="pico.vr.position" android:value="near" />
+      <layout android:defaultWidth="900dp" android:defaultHeight="600dp" />
+    </activity>
+    <activity android:name="com.pvr.swift.MainV1Activity" android:exported="false" android:launchMode="singleTask" android:screenOrientation="landscape" android:configChanges="mcc|mnc|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" android:resizeableActivity="true">
+      <meta-data android:name="pico.vr.position" android:value="near" />
+      <layout android:defaultWidth="900.000000dip" android:defaultHeight="600.000000dip" />
+    </activity>
+    <activity android:name="com.pvr.swift.AvatarActivity" android:process=":avatar">
+      <layout android:defaultWidth="900.000000dip" android:defaultHeight="600.000000dip" />
+      <meta-data android:name="pico.vr.position" android:value="near" />
+    </activity>
+    <receiver android:name="com.pvr.swift.receiver.PerformanceModeOnceReceiver" android:enabled="true" android:exported="false">
+      <intent-filter>
+        <action android:name="com.pvr.btperipheral.adapter.action.PERFORMANCE_MODE_STATE_CHANGED" />
+      </intent-filter>
+    </receiver>
+    <activity android:name="com.pvr.swift.PerformanceModeActivity" android:enabled="true" android:launchMode="singleTask" android:configChanges="mcc|mnc|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize">
+      <meta-data android:name="pico.vr.position" android:value="near" />
+      <layout android:defaultWidth="900.000000dip" android:defaultHeight="600.000000dip" />
+    </activity>
+    <activity android:name="com.pvr.swift.privacy.PrivacyActivity" android:launchMode="singleInstance">
+      <meta-data android:name="pico.vr.position" android:value="near" />
+    </activity>
+    <activity android:name="com.pvr.swift.cover.CoverActivity">
+      <meta-data android:name="pico.vr.position" android:value="near" />
+    </activity>
+    <meta-data android:name="pvr.vrshell.mode" android:value="1" />
+    <meta-data android:name="isPUI" android:value="1" />
+    <meta-data android:name="teatracker_app_id" android:value="@com.pvr.swift:string/app_id" />
+    <meta-data android:name="unityplayer.SkipPermissionsDialog" android:value="true" />
+    <meta-data android:name="pico_permission_dim_show" android:value="false" />
+    <activity android:name="com.pvr.swift.SwiftActivity" android:exported="false" android:launchMode="singleTask">
+      <layout android:defaultWidth="900.000000dip" android:defaultHeight="600.000000dip" />
+      <meta-data android:name="pico.vr.position" android:value="near" />
+    </activity>
+    <activity android:name="com.pvr.swift.SwiftAvatarActivity" android:exported="false" android:process=":avatar" android:launchMode="singleTask">
+      <layout android:defaultWidth="900.000000dip" android:defaultHeight="568.000000dip" />
+      <meta-data android:name="pico.vr.position" android:value="near" />
+    </activity>
+    <activity android:name="com.pvr.swift.help.HelpActivity" android:exported="false" android:taskAffinity="" android:finishOnTaskLaunch="true">
+      <meta-data android:name="pico.vr.position" android:value="near" />
+    </activity>
+    <activity android:name="com.pvr.swift.WaistSettingsActivity" android:exported="false" android:taskAffinity="" android:finishOnTaskLaunch="true">
+      <meta-data android:name="pico.vr.position" android:value="near" />
+    </activity>
+    <activity android:name="com.pvr.swift.TrackingModeActivity" android:exported="false" android:taskAffinity="com.pvr.swift.tracking" android:launchMode="singleTask">
+      <meta-data android:name="pico.vr.position" android:value="near_dialog" />
+    </activity>
+    <meta-data android:name="com.oculus.supportedDevices" android:value="quest3" />
+    <!-- V2 optical calibration alone uses immersive passthrough. V1 calibration
+         stays the original app-local window over the tracker activity. -->
+    <activity android:name="dev.qph.swift.CalibrationActivity" android:process=":service"
+        android:exported="false" android:excludeFromRecents="true" android:launchMode="singleInstance"
+        android:taskAffinity="com.pvr.swift.calibration" android:screenOrientation="landscape"
+        android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" android:hardwareAccelerated="false"
+        android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|uiMode|density">
+      <intent-filter>
+        <action android:name="com.pvr.swift.CALIBRATE" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="com.oculus.intent.category.VR" />
+      </intent-filter>
+    </activity>
+    <receiver android:name="com.pvr.swift.receiver.SwiftReceiver" android:enabled="true" android:exported="false" android:process=":service">
+      <intent-filter>
+        <action android:name="pvr.intent.action.swift.vst.off" />
+        <action android:name="pvr.intent.action.swift.vst.on" />
+        <action android:name="pvr.intent.action.swift.vst" />
+        <action android:name="pvr.intent.action.swift.vst.tob" />
+      </intent-filter>
+    </receiver>
+    <service android:name="com.pvr.swift.service.SwiftService" android:exported="false" android:process=":service" />
+    <service android:name="dev.qph.swift.DkVrService" android:exported="true"
+        android:permission="com.pvr.swift.permission.DK_STREAM" />
+    <service android:name="dev.qph.swift.DkReconnectService" android:exported="false"
+        android:foregroundServiceType="connectedDevice" />
+    <receiver android:name="dev.qph.swift.DkReconnectService$ResumeReceiver" android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+      </intent-filter>
+    </receiver>
+    <provider android:name="dev.qph.swift.SwiftFitProvider" android:authorities="com.pvr.swift.fit" android:exported="false" android:grantUriPermissions="false" />
+    <service android:name="com.bytedance.common.wschannel.server.WsChannelService" android:exported="false" android:process=":push" />
+    <service android:name="com.bytedance.common.wschannel.client.WsClientService" android:exported="false" />
+    <provider android:name="com.bytedance.common.wschannel.WsChannelMultiProcessSharedProvider" android:exported="false" android:authorities="com.pvr.swift.WsChannelMultiProcessSharedProvider" />
+    <provider android:name="androidx.startup.InitializationProvider" android:exported="false" android:authorities="com.pvr.swift.androidx-startup">
+      <meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" android:value="androidx.startup" />
+      <meta-data android:name="androidx.lifecycle.ProcessLifecycleInitializer" android:value="androidx.startup" />
+    </provider>
+    <meta-data android:name="unity.splash-mode" android:value="0" />
+    <meta-data android:name="unity.splash-enable" android:value="true" />
+    <meta-data android:name="unity.launch-fullscreen" android:value="true" />
+    <meta-data android:name="unity.allow-resizable-window" android:value="false" />
+    <meta-data android:name="notch.config" android:value="portrait|landscape" />
+    <activity android:name="com.bytedance.bdinstall.migrate.MigrateDetectorActivity" />
+    <provider android:name="com.bytedance.bdinstall.BDInstallProvider" android:exported="false" android:authorities="com.pvr.swift.bdinstall.provider" />
+  </application>
+</manifest>

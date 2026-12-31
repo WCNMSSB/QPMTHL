@@ -1,0 +1,6 @@
+id=qph_quest3
+name=QPMTHL • PICO 互联与体感追踪器（Quest 3 实验版）
+version=0.2.33-experimental
+versionCode=35
+author=周-zhou
+description=Quest 3 Android 14. DK SW097 factory format, V1 tracker identification on short press, earlier reconnect and stock calibration flow. Experimental. Full wear, SteamVR and retail radio still require headset verification.
